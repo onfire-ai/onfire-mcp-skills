@@ -29,7 +29,6 @@ two steps.
 | enroll someone in a cadence / sequence / flow; any multi-step SEP write | `sep-cadence-enrollment` |
 | compose or stage Outreach sequence emails | `outreach-sequence-email-composer` |
 | push to a Gong flow with per-step content overrides | `gong-create-and-push-to-flow` |
-| check sequence history alongside CRM deals, calls or emails | `brain-query` |
 | read or write the tenant's CRM | `crm_read` / `crm_write` |
 
 ## Step 1 — resolve the provider, before composing anything

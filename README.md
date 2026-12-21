@@ -28,11 +28,10 @@ account. An Onfire workspace is required.
 
 ## What's here
 
-26 skills:
+25 skills:
 
 | Group | Skills |
 |---|---|
-| Workspace data | `brain-query` |
 | Identity resolution | `match-person`, `match-company`, `search-contact-by-email` |
 | Prospecting & contact data | `ai-prospecting`, `contact-data-enrichment` |
 | Entity search | `entity-people-search`, `entity-company-search` |
