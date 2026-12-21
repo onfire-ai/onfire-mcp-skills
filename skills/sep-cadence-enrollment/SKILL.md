@@ -20,6 +20,7 @@ Everything that touches the tenant's connected sales engagement platform starts 
 | Enroll into a **Gong Engage flow** with per-prospect subject/body overrides | this skill for STEPS 1–4, then `gong-create-and-push-to-flow` |
 | Decide **who** to enroll | `ai-prospecting` first, then come back |
 | Emails/phones before pushing to the CRM | `contact-data-enrichment` first |
+| See which of my accounts we already sequenced | `brain-query` for account history |
 | Just read the SEP (list cadences, check enrollment, look up a person) | STEP 1 + the [read recipes](#read-recipes-by-provider); skip the write path |
 | A provider's filter, pagination or sparse-fieldset syntax; what a resource is called on the connected SEP | `sales-engagement-platforms-utils` |
 
