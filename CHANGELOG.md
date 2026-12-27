@@ -3,6 +3,20 @@
 Versions match `.claude-plugin/plugin.json`, which is what the marketplace serves.
 This file starts at 0.5.1; earlier versions predate it.
 
+## 0.10.1 — 2026-12-27
+
+Requires an Onfire MCP server whose `detect_warm_intros` takes
+`target_company_linkedin_urls`.
+
+### Fixed
+
+- **Warm-path count.** `weekly-territory-plan` counts warm paths for up to 10
+  accounts in one call, through `target_company_linkedin_urls`. It used the
+  removed `target_company_linkedin_url`, which the server now rejects.
+- **Warm-path wording.** A shared company can now be one where the person still
+  holds a side role, such as a board seat, so the plan never says the two people
+  worked together.
+
 ## 0.10.0 — 2026-11-10
 
 Requires an Onfire MCP server whose company context takes sections

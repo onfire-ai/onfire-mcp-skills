@@ -136,9 +136,9 @@ possibility of missing someone who was outside a company-mode limit. Supply at m
 100 URLs; a list longer than 50 requires explicit confirmation, which a per-account
 shortlist will never approach.
 
-Company mode — `target_company_linkedin_url` with `limit` unset — belongs in the
-**resolver**, where the free count of warm paths is a scoring input. Do not use it
-here; it answers a different question.
+Company mode — `target_company_linkedin_urls` (up to 10 accounts per call) with `limit`
+unset — belongs in the **resolver**, where the free count of warm paths is a scoring
+input. Do not use it here; it answers a different question.
 
 ### Tier words never leave the building
 
@@ -147,6 +147,10 @@ the workbook, never say it out loud to a customer. What the rep sees instead:
 
 > Introduced by <connector name>, who overlapped with them at <shared company>
 > from <start> to <end>.
+
+The shared company can be one where the person still holds a side role, such as a board
+seat, and the row does not say so. Keep to "overlapped with them at"; never write that
+they worked together.
 
 Rank warm and contact-verified people above cold ones **within the same committee
 tier** — never across tiers. A warm junior contact does not outrank a cold economic
