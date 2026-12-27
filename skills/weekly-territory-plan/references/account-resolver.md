@@ -396,16 +396,24 @@ Two properties that change how it scores:
 ```
 detect_warm_intros(
   tenant_id=<the origin tenant>,
-  target_company_linkedin_url="<account linkedin url>"
-  # limit deliberately UNSET
+  target_company_linkedin_urls=["<account 1 linkedin url>", ..., "<account 10 linkedin url>"]
+  # limit and limit_per_company deliberately UNSET
 )
 ```
 
-With `limit` unset this returns `needs_confirmation` plus the number of matched warm
-paths, **with no rows and nothing billed**. That count is a genuine scoring input at
-zero cost. Do not set a limit here — this stage wants the number, not the people. A
-limit above 50 additionally requires explicit confirmation, which is not something to
-spend on a candidate that may not make the shortlist.
+Send up to 10 candidates per call: one call per batch of 10, never one call per
+account. With `limit` unset this returns `needs_confirmation` plus the number of matched
+warm paths, **with no rows and nothing billed**. With more than one account it also
+returns `matched_rows_by_company`, keyed by the normalized company URL
+(`linkedin.com/company/<slug>`), with every scanned account present (0 when none). Score
+each account from its own entry there, not from the batch total `matched_rows`. That
+count is a genuine scoring input at zero cost. An entry that is not a LinkedIn company
+URL comes back in `skipped_urls` instead: it was not scanned, so score it `null`, not 0.
+
+Do not set `limit` here — this stage wants the number, not the people. Do not set
+`limit_per_company` either: without `limit` it pulls, and bills, up to that many rows
+per account. A pull above 50 additionally requires explicit confirmation, which is not
+something to spend on candidates that may not make the shortlist.
 
 ### Live CRM state
 
